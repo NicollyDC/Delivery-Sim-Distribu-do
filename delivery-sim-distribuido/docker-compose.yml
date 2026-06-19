@@ -1,0 +1,49 @@
+services:
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      WORKER_HOSTS: worker-simulation-1:50051,worker-simulation-2:50051
+      AGGREGATOR_HOST: aggregator-stats:50052
+      WORKER_TIMEOUT_S: "10"
+      AGGREGATOR_TIMEOUT_S: "5"
+    depends_on:
+      - worker-simulation-1
+      - worker-simulation-2
+      - aggregator-stats
+    networks:
+      - delivery-sim-net
+
+  worker-simulation-1:
+    build:
+      context: .
+      dockerfile: worker-simulation/Dockerfile
+    environment:
+      WORKER_ID: worker-simulation-1
+      GRPC_PORT: "50051"
+    networks:
+      - delivery-sim-net
+
+  worker-simulation-2:
+    build:
+      context: .
+      dockerfile: worker-simulation/Dockerfile
+    environment:
+      WORKER_ID: worker-simulation-2
+      GRPC_PORT: "50051"
+    networks:
+      - delivery-sim-net
+
+  aggregator-stats:
+    build:
+      context: .
+      dockerfile: aggregator-stats/Dockerfile
+    networks:
+      - delivery-sim-net
+
+networks:
+  delivery-sim-net:
+    driver: bridge

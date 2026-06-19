@@ -1,0 +1,28 @@
+syntax = "proto3";
+package delivery_sim;
+
+service SimulationWorker {
+  rpc RunBatch (BatchRequest) returns (BatchResult);
+}
+
+message BatchRequest {
+  int32 n_entregadores = 1;
+  int32 n_pedidos      = 2;
+  int32 n_replicas     = 3;
+  int32 seed_base      = 4;
+  int32 warm_up        = 5;
+  int32 limite_min     = 6;
+}
+
+message ReplicaMetric {
+  double media       = 1;
+  double desvio      = 2;
+  double p95         = 3;
+  double taxa_atraso = 4;
+  int32  seed        = 5;
+}
+
+message BatchResult {
+  repeated ReplicaMetric replicas = 1;
+  string worker_id = 2;
+}

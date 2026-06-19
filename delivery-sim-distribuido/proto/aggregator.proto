@@ -1,0 +1,26 @@
+syntax = "proto3";
+package delivery_sim;
+
+import "worker.proto";
+
+service AggregatorStats {
+  rpc ComputeStats (StatsRequest) returns (StatsResponse);
+}
+
+message StatsRequest {
+  int32 n_entregadores = 1;
+  repeated ReplicaMetric replicas = 2;
+}
+
+message ConfidenceInterval {
+  double valor  = 1;
+  double margem = 2;
+}
+
+message StatsResponse {
+  int32 n_entregadores       = 1;
+  ConfidenceInterval media   = 2;
+  ConfidenceInterval desvio  = 3;
+  ConfidenceInterval p95     = 4;
+  ConfidenceInterval taxa_atraso = 5;
+}
